@@ -4,23 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-Election DMS Pro</title>
-    <link rel="icon" href="data:,">
     <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            overflow: hidden;
-            background-color: #f8fafc;
+        body { 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; background-color: #f8fafc; 
+            font-family: sans-serif; color: #475569; 
         }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        .loader { 
+            border: 4px solid #e2e8f0; border-top: 4px solid #3b82f6; 
+            border-radius: 50%; width: 40px; height: 40px; 
+            animation: spin 1s linear infinite; margin: 0 auto 16px auto; 
         }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .container { text-align: center; }
     </style>
+    
+    <script>
+        // นำ URL เว็บแอป "อันใหม่" ที่เพิ่งก๊อปปี้มา วางในเครื่องหมายคำพูดด้านล่างนี้ครับ 👇
+        window.location.replace("https://script.google.com/macros/s/AKfycbxHxd4InULpaH0Um0Pcjh2GnRcuxXdXILaS9FXu2qnujqGGowdPTUtgvBl-lncaL5jg/exec");
+    </script>
 </head>
 <body>
-    <iframe src="https://script.google.com/a/macros/thailandpost.com/s/AKfycbxHxd4InULpaH0Um0Pcjh2GnRcuxXdXILaS9FXu2qnujqGGowdPTUtgvBl-lncaL5jg/exec"></iframe>
+    <div class="container">
+        <div class="loader"></div>
+        <p style="font-size: 14px; font-weight: bold;">กำลังเข้าสู่ระบบ E-Election DMS Pro...</p>
+        <p style="font-size: 10px; color: #94a3b8;">กรุณารอสักครู่ ระบบกำลังนำท่านเข้าสู่หน้ายืนยันตัวตน</p>
+    </div>
 </body>
 </html>
