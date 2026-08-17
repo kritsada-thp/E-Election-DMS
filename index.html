@@ -3,32 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Election DMS Pro</title>
+    <title>E-Election DMS Pro | ไปรษณีย์ไทย</title>
     <style>
-        body { 
-            display: flex; justify-content: center; align-items: center; 
-            height: 100vh; margin: 0; background-color: #f8fafc; 
-            font-family: sans-serif; color: #475569; 
+        /* ตั้งค่าให้แสดงผลเต็มหน้าจอไร้ขอบ */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%; 
+            overflow: hidden; 
+            background-color: #f8fafc; 
         }
-        .loader { 
-            border: 4px solid #e2e8f0; border-top: 4px solid #3b82f6; 
-            border-radius: 50%; width: 40px; height: 40px; 
-            animation: spin 1s linear infinite; margin: 0 auto 16px auto; 
+        iframe { 
+            border: none; 
+            width: 100%; 
+            height: 100%; 
+            display: block; 
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .container { text-align: center; }
     </style>
-    
-    <script>
-        // นำ URL เว็บแอป "อันใหม่" ที่เพิ่งก๊อปปี้มา วางในเครื่องหมายคำพูดด้านล่างนี้ครับ 👇
-        window.location.replace("https://script.google.com/macros/s/AKfycbxHxd4InULpaH0Um0Pcjh2GnRcuxXdXILaS9FXu2qnujqGGowdPTUtgvBl-lncaL5jg/exec");
-    </script>
 </head>
 <body>
-    <div class="container">
-        <div class="loader"></div>
-        <p style="font-size: 14px; font-weight: bold;">กำลังเข้าสู่ระบบ E-Election DMS Pro...</p>
-        <p style="font-size: 10px; color: #94a3b8;">กรุณารอสักครู่ ระบบกำลังนำท่านเข้าสู่หน้ายืนยันตัวตน</p>
-    </div>
+    <iframe 
+        id="mainApp"
+        src="https://script.google.com/macros/s/AKfycbxHxd4InULpaH0Um0Pcjh2GnRcuxXdXILaS9FXu2qnujqGGowdPTUtgvBl-lncaL5jg/exec"
+        allow="geolocation; microphone; camera; clipboard-read; clipboard-write;"
+    ></iframe>
+
+    <script>
+        const iframe = document.getElementById('mainApp');
+        iframe.onload = function() {
+            iframe.contentWindow.focus();
+        };
+    </script>
 </body>
 </html>
